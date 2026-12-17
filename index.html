@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ลายมือฉัน — Handwriting Studio Pro</title>
+<meta name="claude:search" content="เครื่องมือสร้างลายมือของตัวเองสำหรับภาษาไทยและอังกฤษ เขียนตัวอักษรทับตัวอักษรจางๆ ที่เป็นแบบอย่าง แล้วนำไปพิมพ์เอกสารบนกระดาษ A4 หลายแบบ สุ่มสลับลายมือหลายชุด รองรับเศษส่วนและสูตร พร้อมส่งออก PDF คล้ายแอปทำฟอนต์ลายมือและเขียนการบ้านด้วยลายมือ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f5;--cd:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;--au:#d97706;--nv:#0f172a;--in:#f8fafc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--cd:#121c32;--tx:#e2e8f0;--mu:#94a3b8;--ln:#26344f;--in:#0e1729}}
+:root[data-theme=dark]{--bg:#0b1220;--cd:#121c32;--tx:#e2e8f0;--mu:#94a3b8;--ln:#26344f;--in:#0e1729}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+header{background:var(--nv);color:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header b{font-size:17px;letter-spacing:.2px}header b i{color:#fbbf24;font-style:normal}
+nav{display:flex;background:#1e293b;border-radius:10px;padding:3px}
+nav button{border:0;background:none;color:#cbd5e1;padding:7px 14px;border-radius:8px;font:600 13px Sarabun;cursor:pointer}
+nav button.on{background:#f59e0b;color:#0f172a}
+#st{font-size:12px;color:#94a3b8}
+.grid{display:grid;gap:14px;padding:14px;max-width:1280px;margin:0 auto;grid-template-columns:320px 1fr}
+#c.grid{grid-template-columns:380px 1fr}
+@media(max-width:860px){.grid,#c.grid{grid-template-columns:1fr}}
+.hide{display:none}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.m{color:var(--mu);font-size:12px;margin:2px 0 0}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+.b{border:1px solid var(--ln);background:var(--in);border-radius:9px;padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px}
+.b:hover{border-color:var(--au)}.b.p{background:#f59e0b;border-color:#f59e0b;color:#0f172a}.b.d{color:#be123c}
+input[type=text],select,textarea{width:100%;border:1px solid var(--ln);background:var(--in);border-radius:9px;padding:8px 10px}
+textarea{min-height:130px;resize:vertical;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--ln);background:var(--in);border-radius:99px;padding:5px 12px;cursor:pointer;font-size:13px}
+.chips button.on{background:var(--nv);color:#fff;border-color:var(--nv)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;max-height:300px;overflow:auto;padding:2px}
+.cg button{height:42px;border:1px solid var(--ln);background:var(--in);border-radius:9px;font:600 18px Sarabun;cursor:pointer;position:relative}
+.cg button.dn::after{content:"";position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#10b981}
+.cg button.on{outline:2px solid #f59e0b;background:#fffbeb;color:#0f172a}
+.big{width:52px;height:52px;border-radius:12px;background:var(--nv);color:#fbbf24;display:grid;place-items:center;font:700 28px Sarabun}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:10px}
+.ctl label,.f label{font-size:12px;font-weight:600;display:block;margin-bottom:4px}
+.ctl input[type=range],.f input[type=range]{width:100%;accent-color:#d97706}
+.stage{background:#cbd5e1;border-radius:14px;padding:14px;display:flex;justify-content:center}
+#dc{width:min(100%,460px);aspect-ratio:1;background:#fff;border-radius:10px;touch-action:none;cursor:crosshair;box-shadow:0 6px 24px rgba(15,23,42,.25)}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#pg{display:flex;flex-direction:column;gap:18px;align-items:center}
+#pg canvas{width:100%;max-width:794px;height:auto;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.2)}
+.pv{background:#cbd5e1;border-radius:14px;padding:14px;min-width:0}
+@media print{@page{size:A4;margin:0}body{background:#fff}header,#w,#c aside,.pv .row{display:none!important}#c,#w{padding:0}#c{display:block!important}.pv{background:none;padding:0}#pg{gap:0}#pg canvas{width:210mm;max-width:none;height:297mm;box-shadow:none;page-break-after:always}}
+</style>
+</head>
+<body>
+<header>
+ <b>✍️ ลายมือฉัน <i>Studio Pro</i></b>
+ <nav><button id="t1" class="on" onclick="tab(1)">1 เขียนลายมือ</button><button id="t2" onclick="tab(2)">2 พิมพ์เอกสาร</button></nav>
+ <span id="st">บันทึกอัตโนมัติในเครื่อง</span>
+</header>
+
+<main id="w" class="grid">
+ <aside class="card">
+  <div class="row"><b>ชุดลายมือ (สูงสุด 20)</b><button class="b p" onclick="addSet()">+ เพิ่มชุด</button></div>
+  <div id="sets" class="chips"></div>
+  <div class="row" style="flex-wrap:nowrap"><input type="text" id="nm" oninput="ren(this.value)"><button class="b d" onclick="delSet()">ลบ</button></div>
+  <select id="cat" onchange="S.cat=this.value;S.ch=[...CATS[S.cat][1]][0];refresh()"></select>
+  <div class="row"><span class="m">จุดเขียว = เขียนแล้ว</span><b id="cnt" class="m"></b></div>
+  <div id="grid" class="cg"></div>
+ </aside>
+
+ <section class="card">
+  <div class="row" style="justify-content:flex-start;gap:12px">
+   <div class="big" id="cl">ก</div>
+   <div><b id="ct" style="font-size:16px"></b><p class="m" id="hint">เขียนทับตัวอักษรจางๆ ได้เลย • เส้นประสีทองคือเส้นบรรทัดฐาน</p></div>
+  </div>
+  <div class="ctl">
+   <div><label>โหมดเขียน (กันมือโดน)</label><select id="im"><option value="any">ปากกา + นิ้ว + เมาส์ (ปกติ)</option><option value="pen">ปากกาสไตลัสเท่านั้น (มือ/นิ้วไม่ติดเส้น)</option></select></div>
+   <div><label>สีหมึก / ขนาดปากกา <span id="pwv">9</span>px</label><div class="row" style="flex-wrap:nowrap"><input type="color" id="pc" value="#000000" style="width:38px;height:30px;border:0;padding:0;background:none"><input type="range" id="pw" min="3" max="24" value="9" oninput="$('pwv').textContent=this.value"></div></div>
+   <div><label><input type="checkbox" id="tr" checked onchange="paint()"> ตัวอักษรจางๆ ให้เขียนตาม (<span id="tov">18</span>%)</label><input type="range" id="to" min="5" max="50" value="18" oninput="$('tov').textContent=this.value;paint()"></div>
+   <div><label>ความเฟดหมึก (<span id="fdv">0</span>%)</label><input type="range" id="fd" min="0" max="85" value="0" oninput="$('fdv').textContent=this.value"></div>
+   <div><label><input type="checkbox" id="sm" checked> ช่วยให้เส้นเนียน (Lv.<span id="slv">4</span>)</label><input type="range" id="sl" min="1" max="8" value="4" oninput="$('slv').textContent=this.value"></div>
+  </div>
+  <div class="stage"><canvas id="dc"></canvas></div>
+  <div class="row">
+   <div class="row"><button class="b" onclick="undo()">↩ ย้อน</button><button class="b" onclick="redoS()">↪ ทำซ้ำ</button><button class="b" onclick="tidy()">✨ จัดกึ่งกลาง</button><button class="b d" onclick="clr()">ล้าง</button></div>
+   <div class="row"><button class="b" onclick="step(-1)">← ก่อนหน้า</button><button class="b p" onclick="step(1)">ถัดไป →</button></div>
+  </div>
+ </section>
+</main>
+
+<main id="c" class="grid hide">
+ <aside class="card">
+  <b style="font-size:16px">ตั้งค่าเอกสาร A4</b>
+  <div><label class="m">ชุดลายมือที่ใช้สุ่มสลับ</label><div id="selSets" class="chips"></div></div>
+  <div class="f">
+   <div><label>โหมดสุ่ม</label><select id="mode"><option value="char">ต่อตัวอักษร</option><option value="word">ต่อคำ</option><option value="line">ต่อบรรทัด</option></select></div>
+   <div><label>กระดาษ</label><select id="paper"><option value="paper-white">ขาวเรียบ</option><option value="paper-formal-ruled">เส้นบรรทัดทางการ</option><option value="paper-lined">เส้นบรรทัดมาตรฐาน</option><option value="paper-grid">ตาราง</option><option value="paper-dot">จุด</option><option value="paper-cream">ครีม</option><option value="paper-ledger">แถบสลับ</option></select></div>
+   <div><label>ขนาดตัวอักษร <b id="v_size"></b>px</label><input type="range" id="size" min="16" max="44" value="30"></div>
+   <div><label>ระยะบรรทัด <b id="v_lh"></b>px</label><input type="range" id="lh" min="30" max="72" value="44"></div>
+   <div><label>ขยับสุ่ม <b id="v_jit"></b>px</label><input type="range" id="jit" min="0" max="8" value="2"></div>
+   <div><label>หมึกเฟด <b id="v_fade"></b>%</label><input type="range" id="fade" min="0" max="85" value="10"></div>
+   <div><label>เฟดไม่สม่ำเสมอ <b id="v_fvar"></b>%</label><input type="range" id="fvar" min="0" max="60" value="25"></div>
+  </div>
+  <div class="f" style="background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:10px">
+   <div style="grid-column:1/-1"><label>หัวกระดาษ (ชื่อ / รหัส / วิชา)</label><input type="text" id="hdr" value="นายสมชาย ใจดี รหัส 66012345"></div>
+   <div><label>ตำแหน่ง</label><select id="hpos"><option value="right">ขวาบน</option><option value="left">ซ้ายบน</option><option value="center">กลางบน</option></select></div>
+   <div><label>ตัวอักษร</label><select id="hmode"><option value="hand">ลายมือตัวเอง</option><option value="plain">พิมพ์ปกติ</option></select></div>
+   <label style="grid-column:1/-1;margin:0"><input type="checkbox" id="hfirst" checked> แสดงเฉพาะแผ่นแรก</label>
+  </div>
+  <div>
+   <div class="row" style="margin-bottom:6px"><label class="m">ข้อความ — สูตร: \frac{บน}{ล่าง}  ^{ยก}  _{ห้อย}  \sqrt{ราก}</label><button class="b" onclick="S.seed=Math.random()*999|0;render();save()">🎲 สุ่มใหม่</button></div>
+   <textarea id="txt"></textarea>
+  </div>
+  <p class="m" style="margin:0">บันทึกเป็น PDF: เปิดเมนู Export → PDF ของ Artifact นี้ ระบบจะพิมพ์เฉพาะหน้ากระดาษ A4 ให้</p>
+ </aside>
+ <section class="pv">
+  <div class="row" style="margin-bottom:10px"><b>ตัวอย่างหน้า A4</b><span id="pc2" class="m"></span></div>
+  <div id="pg"></div>
+ </section>
+</main>
+
+<script>
+const $=i=>document.getElementById(i);
+const CATS={tc:['พยัญชนะไทย','กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรลวศษสหฬอฮ'],tv:['สระและวรรณยุกต์','ะัาำิีึืฺุูเแโใไๅๆ็่้๊๋์ํ'],tn:['เลขไทย','๐๑๒๓๔๕๖๗๘๙'],an:['เลข 0-9','0123456789'],eu:['อังกฤษ A-Z','ABCDEFGHIJKLMNOPQRSTUVWXYZ'],el:['อังกฤษ a-z','abcdefghijklmnopqrstuvwxyz'],sy:['สัญลักษณ์','.,:;!?-+=()/*%"\'×÷<>[]√']};
+const COMB=/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/,TONE=/[\u0E48-\u0E4C]/,UP=/[\u0E31\u0E34-\u0E37\u0E47]/;
+const IDS=['size','lh','jit','fade','fvar','paper','mode','hdr','hpos','hmode','txt'];
+let S={sets:[{n:'ชุดที่ 1',g:{}}],a:0,cat:'tc',ch:'ก',sel:[0],seed:7,cfg:null},CF={},redo=[],cur=null;
+try{const r=localStorage.getItem('hw2');if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+$('txt').value='สวัสดีครับ นี่คือลายมือของฉัน\nx^{2} + y_{1} = \\frac{a+b}{c}\n\\sqrt{x+y} = 5';
+if(S.cfg){IDS.forEach(i=>{if(S.cfg[i]!=null)$(i).value=S.cfg[i]});$('hfirst').checked=S.cfg.hfirst!==false}
+const cfg=()=>{const o={hfirst:$('hfirst').checked};IDS.forEach(i=>o[i]=['size','lh','jit','fade','fvar'].includes(i)?+$(i).value:$(i).value);return o};
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{try{localStorage.setItem('hw2',JSON.stringify(Object.assign({},S,{cfg:cfg()})));$('st').textContent='บันทึกแล้ว ✓'}catch(e){$('st').textContent='บันทึกในเครื่องไม่ได้'}},300)};
+
+/* ---------- drawing ---------- */
+const dc=$('dc'),dx=dc.getContext('2d');dc.width=dc.height=760;
+const G=()=>S.sets[S.a].g[S.ch]||(S.sets[S.a].g[S.ch]=[]);
+function strokes(c,st){c.lineCap=c.lineJoin='round';const A=c.globalAlpha;for(const k of st){c.globalAlpha=A*(k.a==null?1:k.a);c.strokeStyle=c.fillStyle=k.c;c.lineWidth=k.w;const p=k.p;if(p.length<2){c.beginPath();c.arc(p[0][0],p[0][1],k.w/2,0,7);c.fill();continue}c.beginPath();c.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++)c.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);c.lineTo(p[p.length-1][0],p[p.length-1][1]);c.stroke()}c.globalAlpha=A}
+function paint(){
+ dx.setTransform(2,0,0,2,0,0);dx.globalAlpha=1;dx.fillStyle='#fff';dx.fillRect(0,0,380,380);
+ dx.lineWidth=1;dx.setLineDash([5,5]);
+ [[70,'#cbd5e1'],[150,'#e2e8f0'],[250,'#f59e0b'],[320,'#cbd5e1']].forEach(([y,c])=>{dx.strokeStyle=c;dx.beginPath();dx.moveTo(0,y);dx.lineTo(380,y);dx.stroke()});dx.setLineDash([]);
+ if($('tr').checked){dx.globalAlpha=1;dx.fillStyle='rgba(148,163,184,'+Math.min(1,$('to').value/100*2.2)+')';dx.font='170px Sarabun,sans-serif';dx.textAlign='center';dx.fillText(COMB.test(S.ch)?'ก'+S.ch:S.ch,190,250);dx.globalAlpha=1}
+ strokes(dx,G());
+}
+const pt=e=>{const r=dc.getBoundingClientRect();return[(e.clientX-r.left)*380/r.width,(e.clientY-r.top)*380/r.height]};
+let penT=0;dc.onpointerdown=e=>{if(e.pointerType=='pen')penT=Date.now();if(cur||($('im').value=='pen'&&e.pointerType!='pen')||(e.pointerType=='touch'&&Date.now()-penT<1500))return;dc.setPointerCapture(e.pointerId);cur={id:e.pointerId,c:$('pc').value,w:+$('pw').value,a:1-$('fd').value/100,p:[pt(e)]};G().push(cur);redo=[];paint()};
+dc.onpointermove=e=>{if(e.pointerType=='pen')penT=Date.now();if(!cur||e.pointerId!=cur.id)return;const q=pt(e),l=cur.p[cur.p.length-1],f=$('sm').checked?1/(1+$('sl').value*.35):1;cur.p.push([l[0]+(q[0]-l[0])*f,l[1]+(q[1]-l[1])*f]);paint()};
+dc.onpointerup=dc.onpointercancel=e=>{if(!cur||e.pointerId!=cur.id)return;cur=null;save();grid()};
+function undo(){const g=G();if(g.length)redo.push(g.pop());paint();save();grid()}
+function redoS(){if(redo.length)G().push(redo.pop());paint();save();grid()}
+function clr(){S.sets[S.a].g[S.ch]=[];redo=[];paint();save();grid()}
+function bb(st){let a=1e9,z=-1e9;for(const k of st)for(const p of k.p){a=Math.min(a,p[0]-k.w/2);z=Math.max(z,p[0]+k.w/2)}return[a,z]}
+function tidy(){const g=G();if(!g.length)return;const q=bb(g),d=190-(q[0]+q[1])/2;g.forEach(k=>k.p.forEach(p=>p[0]+=d));paint();save()}
+function step(d){const a=[...CATS[S.cat][1]],i=(a.indexOf(S.ch)+d+a.length)%a.length;S.ch=a[i];refresh()}
+
+/* ---------- sidebar ---------- */
+function sets(){$('sets').innerHTML='';S.sets.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.className=i==S.a?'on':'';b.onclick=()=>{S.a=i;refresh()};$('sets').appendChild(b)});$('nm').value=S.sets[S.a].n}
+function grid(){const g=$('grid'),set=S.sets[S.a].g;g.innerHTML='';let n=0;[...CATS[S.cat][1]].forEach(ch=>{const b=document.createElement('button');b.textContent=ch;const d=set[ch]&&set[ch].length;if(d)n++;b.className=(ch==S.ch?'on ':'')+(d?'dn':'');b.onclick=()=>{S.ch=ch;refresh()};g.appendChild(b)});$('cnt').textContent=n+'/'+[...CATS[S.cat][1]].length}
+function refresh(){redo=[];cur=null;$('cat').innerHTML=Object.keys(CATS).map(k=>`<option value="${k}" ${k==S.cat?'selected':''}>${CATS[k][0]}</option>`).join('');$('cl').textContent=S.ch;$('ct').textContent='กำลังเขียน: '+S.ch;$('hint').textContent=COMB.test(S.ch)?'เขียนเฉพาะเครื่องหมาย (ก เป็นแค่ตัวช่วยจัดตำแหน่ง) ':'เขียนทับตัวอักษรจางๆ ได้เลย • เส้นประสีทองคือเส้นบรรทัดฐาน';sets();grid();paint();save()}
+function addSet(){if(S.sets.length>=20)return;S.sets.push({n:'ชุดที่ '+(S.sets.length+1),g:{}});S.a=S.sets.length-1;S.sel.push(S.a);refresh()}
+function ren(v){S.sets[S.a].n=v||'ชุด';sets();save()}
+function delSet(){if(S.sets.length<2||!confirmDel())return;const i=S.a;S.sets.splice(i,1);S.sel=S.sel.filter(x=>x!=i).map(x=>x>i?x-1:x);S.a=Math.max(0,i-1);refresh()}
+function confirmDel(){return true}
+function tab(n){$('w').classList.toggle('hide',n!=1);$('c').classList.toggle('hide',n!=2);$('t1').className=n==1?'on':'';$('t2').className=n==2?'on':'';if(n==2){selSets();render()}}
+function selSets(){const e=$('selSets');e.innerHTML='';S.sets.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.n;b.className=S.sel.includes(i)?'on':'';b.onclick=()=>{S.sel=S.sel.includes(i)?S.sel.filter(x=>x!=i):S.sel.concat(i);selSets();render();save()};e.appendChild(b)})}
+
+/* ---------- compose ---------- */
+const MC=document.createElement('canvas').getContext('2d');
+const H=n=>{const x=Math.sin(n*12.9898+S.seed*78.233)*43758.5453;return x-Math.floor(x)};
+function gl(c,st,org,b,s){c.save();c.translate(org,b-250*s);c.scale(s,s);strokes(c,st);c.restore()}
+function dch(c,str,x,b,z,si,dry,uid){
+ const set=S.sets[si],s=z/170,x0=x,A=c.globalAlpha;let ctr=x,fb=0,up=0,k=0;
+ for(const ch of str){k++;
+  if(ch==' '){x+=z*.32;continue}
+  const st=set&&set.g[ch],ok=st&&st.length,jy=dry?0:(H(uid*17+k)-.5)*2*CF.jit;if(!dry)c.globalAlpha=A*(1-H(uid*31+k)*CF.fvar/100);
+  if(COMB.test(ch)){const by=b+jy-(TONE.test(ch)&&up?z*.28:0);
+   if(!dry){if(ok)gl(c,st,ctr-190*s,by,s);else{c.font=z+'px Sarabun,sans-serif';c.fillStyle='#000';c.textAlign='left';c.fillText(ch,fb?x:ctr+z*.27,by)}}
+   if(UP.test(ch))up=1;continue}
+  up=0;
+  if(ok){const q=bb(st),w=(q[1]-q[0])*s;if(!dry)gl(c,st,x-q[0]*s,b+jy,s);ctr=x+w/2;fb=0;x+=w+z*.12}
+  else{c.font=z+'px Sarabun,sans-serif';const w=c.measureText(ch).width;if(!dry){c.fillStyle='#000';c.textAlign='left';c.fillText(ch,x,b+jy)}ctr=x+w/2;fb=1;x+=w}
+ }
+ if(!dry)c.globalAlpha=A;return x-x0}
+function unit(c,u,x,b,z,dry){
+ if(u.s!=null)return dch(c,u.s,x,b,z,u.si,dry,u.u);
+ const m=u.m,h=z*.65,ink='#1e293b';
+ if(m[1]!=null){const a=dch(MC,m[1],0,0,h,u.si,1,u.u),d=dch(MC,m[2],0,0,h,u.si,1,u.u),w=Math.max(a,d)+8,ly=b-.3*z;
+  if(!dry){dch(c,m[1],x+(w-a)/2,ly-.12*z,h,u.si,0,u.u);dch(c,m[2],x+(w-d)/2,ly+.68*z,h,u.si,0,u.u+500);c.strokeStyle=ink;c.lineWidth=1.6;c.beginPath();c.moveTo(x+1,ly);c.lineTo(x+w-1,ly);c.stroke()}return w+4}
+ if(m[3]!=null){const w=dch(MC,m[3],0,0,z,u.si,1,u.u);
+  if(!dry){c.strokeStyle=ink;c.lineWidth=1.6;c.beginPath();c.moveTo(x,b-.3*z);c.lineTo(x+z*.12,b-.3*z+z*.02);c.lineTo(x+z*.25,b+z*.12);c.lineTo(x+z*.45,b-z*1.05);c.lineTo(x+z*.5+w+3,b-z*1.05);c.stroke();dch(c,m[3],x+z*.52,b,z,u.si,0,u.u)}return w+z*.6}
+ if(m[4]!=null)return dch(c,m[4],x,b-.42*z,h,u.si,dry,u.u);
+ return dch(c,m[5],x,b+.2*z,h,u.si,dry,u.u)}
+function pick(u,w,li){const a=S.sel.filter(i=>S.sets[i]);if(!a.length)return S.a;const k=CF.mode=='char'?u:CF.mode=='word'?w+1000:li+2000;return a[Math.floor(H(k)*a.length)]}
+function parse(t){const L=[];let id=0,w=0;t.split('\n').forEach((ln,li)=>{const U=[],re=/\\frac\{([^{}]*)\}\{([^{}]*)\}|\\sqrt\{([^{}]*)\}|\^\{([^{}]*)\}|_\{([^{}]*)\}/y;let i=0;
+ while(i<ln.length){re.lastIndex=i;const m=re.exec(ln);if(m){U.push({m,u:id++,si:pick(id,w,li)});i=re.lastIndex;continue}
+  let s=ln[i++];if(s==' ')w++;else while(i<ln.length&&COMB.test(ln[i])&&!COMB.test(s))s+=ln[i++];U.push({s,u:id++,si:pick(id,w,li)})}
+ L.push(U)});return L}
+function paperBg(c,st,rows){
+ const{lh}=CF;c.fillStyle={'paper-cream':'#fbf8f1','paper-formal-ruled':'#fffefa'}[st]||'#fff';c.fillRect(0,0,794,1123);
+ if(st=='paper-ledger'){c.fillStyle='rgba(226,232,240,.55)';for(let r=0;r<rows;r+=2)c.fillRect(0,110+r*lh,794,lh)}
+ if(st=='paper-lined'||st=='paper-formal-ruled'){c.strokeStyle=st=='paper-lined'?'rgba(148,163,184,.55)':'rgba(30,58,138,.25)';c.lineWidth=1;for(let r=0;r<=rows;r++){const y=110+r*lh+.5;c.beginPath();c.moveTo(0,y);c.lineTo(794,y);c.stroke()}c.strokeStyle='rgba(220,38,38,.3)';c.beginPath();c.moveTo(58.5,0);c.lineTo(58.5,1123);c.stroke()}
+ if(st=='paper-grid'){c.strokeStyle='rgba(148,163,184,.3)';c.lineWidth=1;for(let p=0;p<=1123;p+=24){c.beginPath();c.moveTo(p+.5,0);c.lineTo(p+.5,1123);c.moveTo(0,p+.5);c.lineTo(794,p+.5);c.stroke()}}
+ if(st=='paper-dot'){c.fillStyle='rgba(100,116,139,.45)';for(let x=10;x<794;x+=20)for(let y=10;y<1123;y+=20)c.fillRect(x,y,1.5,1.5)}}
+function render(){
+ CF=cfg();['size','lh','jit','fade','fvar'].forEach(i=>$('v_'+i).textContent=CF[i]);
+ const W=794-70-60,rows=Math.floor((1123-110-70)/CF.lh),lines=[];
+ for(const U of parse(CF.txt)){let cl=[],w=0;for(const u of U){const uw=unit(MC,u,0,0,CF.size,1);if(w+uw>W&&cl.length&&u.s!=' '){lines.push(cl);cl=[];w=0}cl.push({u,uw});w+=uw}lines.push(cl)}
+ const n=Math.max(1,Math.ceil(lines.length/rows)),box=$('pg');box.innerHTML='';$('pc2').textContent='รวม '+n+' หน้า';
+ const hs=S.sel.length?S.sel[0]:S.a;
+ for(let p=0;p<n;p++){
+  const cv=document.createElement('canvas');cv.width=1588;cv.height=2246;box.appendChild(cv);
+  const c=cv.getContext('2d');c.scale(2,2);paperBg(c,CF.paper,rows);c.globalAlpha=1-CF.fade/100;
+  if(CF.hdr&&(!CF.hfirst||p==0)){const hz=CF.size*.85;let w;if(CF.hmode=='plain'){c.font=hz+'px Sarabun,sans-serif';w=c.measureText(CF.hdr).width}else w=dch(MC,CF.hdr,0,0,hz,hs,1,999);
+   const x=CF.hpos=='left'?70:CF.hpos=='center'?(794-w)/2:794-60-w;if(CF.hmode=='plain'){c.fillStyle='#1e293b';c.textAlign='left';c.fillText(CF.hdr,x,70)}else dch(c,CF.hdr,x,70,hz,hs,0,999)}
+  for(let r=0;r<rows;r++){const ln=lines[p*rows+r];if(!ln)break;const b=110+(r+1)*CF.lh-CF.lh*.2;let x=70;for(const{u,uw}of ln){unit(c,u,x,b,CF.size,0);x+=uw}}
+ }}
+$('c').addEventListener('input',()=>{render();save()});
+(document.fonts?document.fonts.load('24px Sarabun','กA'):Promise.resolve()).catch(()=>{}).then(()=>{refresh();selSets();render()});
+refresh();selSets();
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){if(e.key=='z'){e.preventDefault();undo()}if(e.key=='y'){e.preventDefault();redoS()}}});
+</script>
+</body>
+</html>
